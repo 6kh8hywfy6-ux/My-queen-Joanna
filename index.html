@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joanna's Winter Romance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Lato:wght@300;400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            overflow: hidden;
+            color: #fff;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- THEMES --- */
+        /* 1. First Page: RGB / Rainbow Flowing Background */
+        .theme-rgb {
+            background: linear-gradient(45deg, #ff007f, #ff00ff, #7f00ff, #0000ff, #007fff, #00ffff, #00ff7f, #7fff00, #ffff00, #ff7f00, #ff0000);
+            background-size: 800% 800%;
+            animation: rainbowFlow 15s ease infinite;
+        }
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. Inside Pages: Winter Romance Vibe */
+        .theme-winter {
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            transition: background 2s ease;
+        }
+
+        /* --- SCREENS --- */
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 1.5s ease-in-out;
+            padding: 20px; text-align: center; z-index: 10;
+        }
+        .screen.active { opacity: 1; pointer-events: auto; }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.6); margin-bottom: 10px; }
+        .subtitle { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 40px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px; color: #ffebcd; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+
+        /* --- WIDE & ELEGANT GLASS BOX --- */
+        .glass-box {
+            background: rgba(20, 25, 35, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 50px;
+            max-width: 1000px; /* Much wider now */
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: left;
+        }
+
+        /* Normal, Elegant Paragraph Size */
+        .typing-text {
+            font-size: 1.15rem; /* Perfect reading size */
+            line-height: 2; /* Good spacing between lines */
+            font-weight: 300;
+            color: #e2e8f0;
+            white-space: pre-wrap; /* Keeps paragraphs intact */
+            min-height: 200px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin: 10px;
+        }
+        .btn:hover { background: white; color: #090a0f; box-shadow: 0 10px 30px rgba(255,255,255,0.5); transform: translateY(-3px); }
+        
+        .grid-menu { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; max-width: 600px; margin-top: 30px; }
+        @media (min-width: 600px) { .grid-menu { grid-template-columns: 1fr 1fr; } }
+
+        /* --- SNOW EFFECTS --- */
+        #snow-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; display: none; }
+        .snowflake { position: absolute; background: white; border-radius: 50%; opacity: 0.8; animation: fall linear infinite; }
+        
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); }
+        }
+
+        /* Custom Scrollbar for Glass Box */
+        .glass-box::-webkit-scrollbar { width: 6px; }
+        .glass-box::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        .glass-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
+    </style>
+</head>
+<body id="main-body" class="theme-rgb">
+
+    <div id="snow-container"></div>
+
+    <div id="screen-intro" class="screen active">
+        <h1 style="color: white;">My Princess Joanna</h1>
+        <p class="subtitle">A Journey of Endless Love</p>
+        <button class="btn" style="background: rgba(0,0,0,0.3); border-color: white;" onclick="enterWinterRomance()">Tap Here to Receive Your Gifts ✨</button>
+    </div>
+
+    <div id="screen-hub" class="screen">
+        <h1 style="font-size: 4rem;">Open Your Gifts</h1>
+        <p class="subtitle" style="margin-bottom: 10px;">Select a chapter of our beautiful story</p>
+        <div class="grid-menu">
+            <button class="btn" onclick="openGift('gift1', 'text1')">🎁 Gift 1: My Heart</button>
+            <button class="btn" onclick="openGift('gift2', 'text2')">🎁 Gift 2: My Promise</button>
+            <button class="btn" onclick="openGift('gift3', 'text3')">🎁 Gift 3: My Prayers</button>
+            <button class="btn" onclick="openGift('gift4', 'text4')">🎁 Gift 4: Our Bond</button>
+        </div>
+    </div>
+
+    <div id="gift1" class="screen">
+        <div class="glass-box">
+            <h2>The Depth of My Love</h2>
+            <div class="typing-text" id="text1" data-text="My Dearest Princess Joanna,
+
+As the snow falls silently outside, my heart beats loudly only for you. Happy Birthday to the most breathtaking soul I have ever known. Today is not just your birthday; it is a celebration of the day the universe gifted me my greatest treasure.
+
+Every single moment spent with you feels like a beautiful winter dream. The warmth of your smile melts away all my worries, and the comfort of your voice is the only peace I ever need. I want you to know that my love for you is as vast as the night sky and as deep as the ocean. I love every little detail about you, and I promise to spend my entire life making sure you feel like the queen you truly are. You are my everything."></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToHub()">Return to Gifts</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift2" class="screen">
+        <div class="glass-box">
+            <h2>Standing By You Forever</h2>
+            <div class="typing-text" id="text2" data-text="My Sweetest Joanna,
+
+In this journey of life, I want to make one absolute promise to you: You will never have to walk alone. Imagine us walking through a beautiful snowy path, holding hands—that is how I want to walk through life with you. 
+
+I will be your strongest shield, your safest place, and your biggest supporter. Whenever the world feels cold or tough, my arms will always be your warm shelter. Go after your biggest dreams, spread your beautiful wings, and never fear falling, because I am always standing right here to catch you. Your happiness is my life's mission. I am forever yours, in every season of life."></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToHub()">Return to Gifts</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift3" class="screen">
+        <div class="glass-box">
+            <h2>A Million Prayers For You</h2>
+            <div class="typing-text" id="text3" data-text="My Beautiful Angel,
+
+On this special day, I look up at the sky and pray for your absolute happiness. May God bless you with a very long, healthy, and incredibly beautiful life. May every morning bring a new reason for you to smile, and may every night bring you absolute peace.
+
+I pray that you achieve everything your pure heart desires. I wish that sadness forgets your address, and only pure joy surrounds you. You deserve all the magic this world has to offer, and I will always pray for your light to shine the brightest. Have a truly blessed life, my love."></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToHub()">Return to Gifts</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift4" class="screen">
+        <div class="glass-box">
+            <h2>Our Unforgettable Connection</h2>
+            <div class="typing-text" id="text4" data-text="My Joanna, My Everything,
+
+What we share is rare. It is the kind of love people write novels about. This bond, our connection, is the most beautiful masterpiece of my life. This birthday is a reminder of how incredibly lucky I am to call you mine.
+
+I want to create millions of memories with you. I want to be the reason behind your laughs and the partner in all your crazy adventures. Here is to us, to our beautiful past, and to a magical future waiting for us. Happy Birthday, my Princess. I love you endlessly, passionately, and forever."></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToHub()">Return to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let typingTimeout;
+        const snowContainer = document.getElementById('snow-container');
+
+        // Create elegant, slow-falling snow
+        function createSnow() {
+            snowContainer.style.display = 'block';
+            for (let i = 0; i < 70; i++) {
+                let flake = document.createElement('div');
+                flake.className = 'snowflake';
+                let size = Math.random() * 4 + 2; // small, elegant flakes
+                flake.style.width = size + 'px';
+                flake.style.height = size + 'px';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = Math.random() * 5 + 5 + 's'; // 5 to 10 seconds fall
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.opacity = Math.random() * 0.5 + 0.3;
+                flake.style.filter = `blur(${Math.random() * 2}px)`; // adds depth
+                snowContainer.appendChild(flake);
+            }
+        }
+
+        // Transition from RGB Intro to Winter Romance Hub
+        function enterWinterRomance() {
+            document.getElementById('screen-intro').classList.remove('active');
+            
+            // Change background theme to Winter
+            const body = document.getElementById('main-body');
+            body.classList.remove('theme-rgb');
+            body.classList.add('theme-winter');
+            
+            // Start snow
+            createSnow();
+
+            // Show Hub
+            setTimeout(() => {
+                document.getElementById('screen-hub').classList.add('active');
+            }, 500);
+        }
+
+        function goToHub() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            clearTimeout(typingTimeout);
+            document.getElementById('screen-hub').classList.add('active');
+        }
+
+        function openGift(screenId, textId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            // Start elegant typing effect
+            setTimeout(() => {
+                runTypingEffect(textId);
+            }, 600);
+        }
+
+        function runTypingEffect(elementId) {
+            clearTimeout(typingTimeout);
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            
+            const fullText = el.getAttribute('data-text');
+            el.innerHTML = '';
+            
+            let index = 0;
+            function type() {
+                if (index < fullText.length) {
+                    // Handle new lines gracefully
+                    if (fullText.charAt(index) === '\n') {
+                        el.innerHTML += '<br>';
+                    } else {
+                        el.innerHTML += fullText.charAt(index);
+                    }
+                    index++;
+                    // Smooth auto-scroll
+                    el.parentElement.scrollTop = el.parentElement.scrollHeight;
+                    typingTimeout = setTimeout(type, 30); // Fast but readable typing
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
